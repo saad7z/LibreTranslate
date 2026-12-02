@@ -355,6 +355,32 @@ document.addEventListener('DOMContentLoaded', function(){
                     URL.revokeObjectURL(url);
                  }, 1000);
             },
+          speakTranslation: function(e){
+              e.preventDefault();
+
+              if (!this.translatedText) {
+                  return;
+              }
+
+              if (!("speechSynthesis" in window) ||
+                  !("SpeechSynthesisUtterance" in window)) {
+                  alert("Text-to-speech is not supported by your browser.");
+                  return;
+              }
+
+              window.speechSynthesis.cancel();
+
+              var speech = new SpeechSynthesisUtterance(
+                  this.translatedText
+              );
+
+              speech.lang = this.targetLang;
+              speech.rate = 1;
+              speech.pitch = 1;
+              speech.volume = 1;
+
+              window.speechSynthesis.speak(speech);
+          },
             copyText: function(e){
                 e.preventDefault();
                 this.$refs.translatedTextarea.select();
