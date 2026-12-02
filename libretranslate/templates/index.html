@@ -245,6 +245,14 @@
 										<button v-if="!isSuggesting" class="btn-action btn-copy-translated" @click="copyText">
 											<span>[[ copyTextLabel ]]</span> <i class="material-icons" aria-hidden="true">content_copy</i>
 										</button>
+                     <button v-if="!isSuggesting"
+                       class="btn-action"
+                        :disabled="!translatedText"
+                       @click="downloadTranslation"
+                      aria-label="Download translation">
+                      <span>Download</span>
+                     <i class="material-icons" aria-hidden="true">file_download</i>
+                   </button>
 									</div>
 								<div class="position-relative">
 									<div class="progress translate" v-if="loadingTranslation">
