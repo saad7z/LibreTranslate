@@ -248,12 +248,22 @@
                     <button v-if="!isSuggesting"
                             class="btn-action"
                             :disabled="!translatedText"
+                            @click="downloadTranslation"
+                            aria-label="Download translation">
+                        <span>Download</span>
+                        <i class="material-icons"
+                           aria-hidden="true">file_download</i>
+                    </button>
+
+                    <button v-if="!isSuggesting"
+                            class="btn-action"
+                            :disabled="!translatedText"
                             @click="speakTranslation"
                             aria-label="Listen to translation">
                         <span>Listen</span>
                         <i class="material-icons"
                            aria-hidden="true">volume_up</i>
-                   </button>
+                    </button>
 									</div>
 								<div class="position-relative">
 									<div class="progress translate" v-if="loadingTranslation">
