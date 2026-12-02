@@ -1,4 +1,8 @@
 #!/bin/bash
+
+# Prevent core dumps from filling the container.
+ulimit -S -c 0
+
 __dirname=$(cd "$(dirname "$0")"; pwd -P)
 cd "${__dirname}/.."
 
