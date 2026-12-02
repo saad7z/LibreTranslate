@@ -118,7 +118,7 @@ _default_options_objects = [
     },
     {
         'name': 'FRONTEND_TIMEOUT',
-        'default_value': 500,
+        'default_value': 1500,
         'value_type': 'int'
     },
     {
